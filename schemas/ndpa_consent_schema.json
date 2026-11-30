@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org",
+  "$id": "https://biocircuit.org",
+  "title": "SovereignVoice NDPA 2023 Portable Health Consent Record",
+  "type": "object",
+  "required": [
+    "consent_id",
+    "timestamp_utc",
+    "jurisdiction",
+    "disclaimer_acknowledged",
+    "storage_mode",
+    "permitted_purposes",
+    "revocation_method"
+  ],
+  "properties": {
+    "consent_id": { "type": "string", "minLength": 8 },
+    "timestamp_utc": { "type": "string", "format": "date-time" },
+    "jurisdiction": { "type": "string", "const": "NG-NDPA-2023" },
+    "disclaimer_acknowledged": {
+      "type": "boolean",
+      "const": true,
+      "description": "User heard spoken notice that tool is a wellbeing companion, not a clinician."
+    },
+    "storage_mode": {
+      "type": "string",
+      "enum": ["anonymous_ephemeral", "local_device_encrypted", "community_commons_opt_in"]
+    },
+    "permitted_purposes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["somatic_session_adaptation", "local_mood_tracking", "anonymized_community_research"]
+      }
+    },
+    "benefit_sharing_tier": {
+      "type": "string",
+      "enum": ["none_ephemeral", "individual_insights", "community_commons_dividend"]
+    },
+    "revocation_method": {
+      "type": "string",
+      "enum": ["voice_command", "single_tap_wipe"]
+    }
+  }
+}
