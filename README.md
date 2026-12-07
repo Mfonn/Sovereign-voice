@@ -68,8 +68,7 @@ User Spoken / Keyboard Input (Zero-Screen Accessible)
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com
-cd Sovereign-voice
+git clone https://github.com && cd Sovereign-voice
 
 # 2. Create and activate a virtual environment
 python -m venv .venv
